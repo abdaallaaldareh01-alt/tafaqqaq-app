@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import ReportSectionEditor from '../../components/ReportSectionEditor';
 import { propertyTypeLabel } from '../../api/offices';

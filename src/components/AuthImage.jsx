@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { apiBlob } from '../api/client';
 
 // An image that needs the login token (for example a report photo).

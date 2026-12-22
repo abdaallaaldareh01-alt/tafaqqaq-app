@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Stars } from '../../components/ReviewCard';
 import LoadError from '../../components/LoadError';

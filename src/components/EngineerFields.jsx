@@ -1,4 +1,3 @@
-import React from 'react';
 import { SPECIALTIES } from '../api/officePortal';
 
 // The engineer inputs, shared by "إضافة مهندس" and the edit form on the company profile page.

@@ -1,4 +1,3 @@
-import React from 'react';
 import OfficePage from '../../components/OfficePage';
 import OfficeProfileCard from '../../components/OfficeProfileCard';
 import OfficeSealCard from '../../components/OfficeSealCard';

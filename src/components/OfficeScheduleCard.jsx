@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getOfficeSchedule, updateOfficeSchedule, portalErrorMessage } from '../api/officePortal';
 import { weekdayLabel } from '../api/offices';

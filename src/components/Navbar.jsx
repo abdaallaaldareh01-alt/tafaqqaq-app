@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { clearSession, displayName, getToken, getUser, onUserChange } from '../api/client';
 import { profilePath, ROLE_LABEL, syncSavedUser } from '../api/profile';

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getOfficeDashboard, getOfficeActivity, getOfficeProfile, missingStepLabel, portalErrorMessage } from '../../api/officePortal';
 import { activityText, formatActivityTime } from '../../api/activity';

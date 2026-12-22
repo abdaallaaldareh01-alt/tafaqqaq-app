@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { logoSrc } from '../api/offices';
 
 // Office logo, or the first letter of its name when there is no logo (or it fails to load).

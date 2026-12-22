@@ -1,4 +1,3 @@
-import React from 'react';
 
 // Title + content of one portal page (same heading on all of them)
 export default function OfficePage({ title, children, width = '840px' }) {

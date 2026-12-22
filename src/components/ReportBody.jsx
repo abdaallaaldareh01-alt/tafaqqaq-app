@@ -1,4 +1,3 @@
-import React from 'react';
 import AuthImage from './AuthImage';
 import { propertyTypeLabel } from '../api/offices';
 import { formatBookingDate } from '../api/bookings';

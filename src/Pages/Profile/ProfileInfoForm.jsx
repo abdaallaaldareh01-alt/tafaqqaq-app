@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { updateProfile, profileErrorMessage, NAME_MAX, NICKNAME_MAX, PHONE_MAX, BIO_MAX } from '../../api/profile';
 import { updateSavedUser } from '../../api/client';

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { apiBlob, displayName } from '../api/client';
 import { AVATAR_PATH } from '../api/profile';
 

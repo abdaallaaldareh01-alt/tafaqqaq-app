@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { listAuditLogs, listAuditActions, adminErrorMessage } from '../api/admin';
 import { activityText, actionLabel, formatActivityTime } from '../api/activity';

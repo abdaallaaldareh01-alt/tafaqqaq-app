@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getOfficePrices, updateOfficePrices, portalErrorMessage } from '../api/officePortal';
 import { PROPERTY_TYPES, formatPrice, totalPrice } from '../api/offices';

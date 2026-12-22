@@ -20,7 +20,7 @@ My current job: **link the React pages to the backend endpoints that already exi
 - **One substep at a time.** For each: short why → the change → a **numbered test table**
   (browser behaviour, Network tab, Swagger/DB checks, expected result) → the **git commit command**.
 - Run `npm run build` and `npx eslint <changed files>` yourself after every change.
-  (Every page has an unused `import React` lint warning – ignore that one only.)
+  `npx eslint .` must stay at 0 problems (JSX needs no `import React`; import only the hooks you use).
 - **Wait for my "ok" after each substep.** If I say "don't start the next step", wait.
 - **Git:** one branch per step, commit after each substep, push + merge (PR on GitHub) after the step.
   The main branch of this repo is **`main`** (`git checkout main && git pull && git checkout -b <branch>`).

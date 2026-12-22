@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import AuthImage from './AuthImage';
 import { RATINGS, MAX_PHOTOS_PER_ITEM, MAX_NOTES, MAX_ITEM_NAME, itemKey } from '../api/engineerReport';
 
