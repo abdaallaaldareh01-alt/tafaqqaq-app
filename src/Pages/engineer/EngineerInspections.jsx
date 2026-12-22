@@ -213,7 +213,7 @@ export default function EngineerInspections() {
                 </div>
 
                 {/* Actions / Badges (Left side in RTL) */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                   {item.canStart && (
                     <button
                       type="button"
@@ -228,6 +228,13 @@ export default function EngineerInspections() {
                   {item.status === 'InProgress' && (
                     <Link to={`/engineer/write-report/${item.id}`} style={primaryButton}>
                       {item.reportStatus === 'Draft' ? 'أكمل التقرير' : 'ابدأ التقرير'}
+                    </Link>
+                  )}
+
+                  {item.status === 'Completed' && item.reportStatus === 'Issued' && (
+                    <Link to={`/engineer/write-report/${item.id}`}
+                      style={{ ...primaryButton, backgroundColor: '#ffffff', color: 'var(--primary)', border: '1.5px solid var(--primary)' }}>
+                      عرض التقرير
                     </Link>
                   )}
 

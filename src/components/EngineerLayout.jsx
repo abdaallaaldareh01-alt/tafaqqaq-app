@@ -3,9 +3,8 @@ import PortalLayout from './PortalLayout';
 const SECTIONS = [
   {
     links: [
-      { label: 'فحوصاتي', path: '/engineer/inspections', icon: 'orders' },
-      // the report screens are still sample data (they wait for the bookings backend)
-      { label: 'كتابة تقرير', path: '/engineer/write-report/1038', icon: 'report', also: '/engineer/write-report' },
+      // a report is always opened from its inspection, so the report page highlights «فحوصاتي»
+      { label: 'فحوصاتي', path: '/engineer/inspections', icon: 'orders', also: '/engineer/write-report' },
     ],
   },
 ];
