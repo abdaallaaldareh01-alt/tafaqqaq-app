@@ -114,6 +114,114 @@ input, select, textarea {
   white-space: nowrap;
 }
 
+/* ---------- Page motion (every page but Home, which has its own in Home.css) ----------
+   Pages use inline styles, which can't hold :hover, so the rules below find the elements by the inline style
+   React writes (a colour like #0d6e75 is written as rgb(13, 110, 117)). Nothing in the pages had to change.
+   To keep one element still, give it data-no-motion. */
+
+/* 1. Every button, or link drawn as a button (it has an inline padding): rises, then presses in */
+main :is(button, a[style*="padding"]):not(:disabled):not([data-no-motion]):not(.tq-no-select *) {
+  transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.2s ease, background-size 0.45s ease, color 0.3s ease;
+}
+main :is(button, a[style*="padding"]):not(:disabled):not([data-no-motion]):not(.tq-no-select *):hover {
+  transform: translateY(-2px);
+}
+main :is(button, a[style*="padding"]):not(:disabled):not([data-no-motion]):not([style*="background: none"]):not(.tq-no-select *):hover {
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12) !important;
+}
+main :is(button, a[style*="padding"]):not(:disabled):not([data-no-motion]):not(.tq-no-select *):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none !important;
+  transition-duration: 0.06s;
+}
+main :is(button, a):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* 2. Teal, teal-outlined and red buttons: the colour fills from the right (RTL), a streak of light crosses
+      and a glow appears (the same feel as the Home page buttons) */
+main :is(button, a):is(
+  [style*="background-color: rgb(13, 110, 117)"], [style*="background-color: var(--primary)"],
+  [style*="solid rgb(13, 110, 117)"], [style*="solid var(--primary)"],
+  [style*="solid rgb(239, 68, 68)"], [style*="background-color: rgb(220, 38, 38)"]
+):not(:disabled):not([data-no-motion]):not([style*="position: absolute"]):not(.tq-no-select *) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(var(--tq-fill), var(--tq-fill));
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 0% 100%;
+}
+main :is(button, a):is([style*="solid rgb(13, 110, 117)"], [style*="solid var(--primary)"]) { --tq-fill: var(--primary); --tq-glow: rgba(13, 110, 117, 0.22); }
+main :is(button, a):is([style*="background-color: rgb(13, 110, 117)"], [style*="background-color: var(--primary)"]) { --tq-fill: #0a555b; --tq-glow: rgba(13, 110, 117, 0.28); }
+main :is(button, a)[style*="solid rgb(239, 68, 68)"] { --tq-fill: #dc2626; --tq-glow: rgba(220, 38, 38, 0.22); }
+main :is(button, a)[style*="background-color: rgb(220, 38, 38)"] { --tq-fill: #b91c1c; --tq-glow: rgba(220, 38, 38, 0.28); }
+
+main :is(button, a):is(
+  [style*="background-color: rgb(13, 110, 117)"], [style*="background-color: var(--primary)"],
+  [style*="solid rgb(13, 110, 117)"], [style*="solid var(--primary)"],
+  [style*="solid rgb(239, 68, 68)"], [style*="background-color: rgb(220, 38, 38)"]
+):not(:disabled):not([data-no-motion]):not([style*="position: absolute"]):not(.tq-no-select *):is(:hover, :focus-visible) {
+  background-size: 100% 100%;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 4px var(--tq-glow), 0 8px 18px var(--tq-glow) !important;
+}
+main :is(button, a):is(
+  [style*="background-color: rgb(13, 110, 117)"], [style*="background-color: var(--primary)"],
+  [style*="solid rgb(13, 110, 117)"], [style*="solid var(--primary)"],
+  [style*="solid rgb(239, 68, 68)"], [style*="background-color: rgb(220, 38, 38)"]
+):not(:disabled):not([data-no-motion]):not([style*="position: absolute"]):not(.tq-no-select *)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;                       /* above the fill, under the text */
+  top: 0;
+  bottom: 0;
+  right: -60%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+main :is(button, a):is(
+  [style*="background-color: rgb(13, 110, 117)"], [style*="background-color: var(--primary)"],
+  [style*="solid rgb(13, 110, 117)"], [style*="solid var(--primary)"],
+  [style*="solid rgb(239, 68, 68)"], [style*="background-color: rgb(220, 38, 38)"]
+):not(:disabled):not([data-no-motion]):not([style*="position: absolute"]):not(.tq-no-select *):is(:hover, :focus-visible)::before {
+  right: 115%;
+  transition: right 0.75s ease;
+}
+
+/* 3. White cards: the border turns teal and a soft glow appears under the mouse */
+main div[style*="border: 1px solid rgb(226, 232, 240)"]:is([style*="border-radius: 12px"], [style*="border-radius: 14px"], [style*="border-radius: 16px"]):not([data-no-motion]):not(.tq-no-select *) {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+main div[style*="border: 1px solid rgb(226, 232, 240)"]:is([style*="border-radius: 12px"], [style*="border-radius: 14px"], [style*="border-radius: 16px"]):not([data-no-motion]):not(.tq-no-select *):hover {
+  border-color: #9fd0d4 !important;
+  box-shadow: 0 12px 28px rgba(13, 110, 117, 0.1) !important;
+}
+
+/* 4. The title of a portal page: a teal line draws itself under it when the page opens */
+.portal-main h1::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #5eead4, var(--primary));
+  transform-origin: right center;
+  animation: tq-title-line 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+@keyframes tq-title-line {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main :is(button, a[style*="padding"]):hover,
+  main :is(button, a[style*="padding"]):active { transform: none !important; }
+  main :is(button, a)::before { display: none !important; }
+  .portal-main h1::after { animation: none; }
+}
+
 /* Retry button on the «failed to load» card */
 .tq-btn-outline:hover { background-color: var(--primary-light) !important; }
 .tq-btn-outline:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
