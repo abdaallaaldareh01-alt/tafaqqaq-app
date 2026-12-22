@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import CountUp from '../../components/CountUp';
 import { getUser } from '../../api/client';
 import { propertyTypeLabel } from '../../api/offices';
 import LocationView from '../../components/LocationView';
@@ -126,7 +127,7 @@ export default function EngineerInspections() {
               {s.label}
             </div>
             <div style={{ fontSize: '36px', fontWeight: '800', color: '#0f172a' }}>
-              {s.value ?? '—'}
+              {typeof s.value === 'number' ? <CountUp value={s.value} /> : '—'}
             </div>
           </div>
         ))}

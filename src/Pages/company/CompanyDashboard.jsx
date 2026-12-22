@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getOfficeDashboard, getOfficeActivity, getOfficeProfile, missingStepLabel, portalErrorMessage } from '../../api/officePortal';
 import { activityText, formatActivityTime } from '../../api/activity';
+import CountUp from '../../components/CountUp';
 
 // GET /office/dashboard + GET /office/activity
 
@@ -36,11 +37,14 @@ const cardNumber = { fontSize: '32px', fontWeight: '800', color: 'var(--primary)
 const cardNote = { fontSize: '12px', color: '#64748b', marginTop: '4px' };
 const sectionTitle = { fontSize: '18px', fontWeight: '800', color: '#0c232f', marginBottom: '16px' };
 
-function StatCard({ label, value, note, to }) {
+// value: a number counts up (decimals / format for the rating); anything else is shown as it is
+function StatCard({ label, value, note, to, decimals, format }) {
   const content = (
     <>
       <div style={cardLabel}>{label}</div>
-      <div style={cardNumber}>{value}</div>
+      <div style={cardNumber}>
+        {typeof value === 'number' ? <CountUp value={value} decimals={decimals} format={format} /> : value}
+      </div>
       {note && <div style={cardNote}>{note}</div>}
     </>
   );
@@ -148,7 +152,9 @@ export default function CompanyDashboard() {
             <StatCard label="مكتملة هذا الشهر" value={dashboard.bookings?.completedThisMonth ?? '—'} />
             <StatCard
               label="التقييم"
-              value={dashboard.ratingCount > 0 ? `★ ${Number(dashboard.ratingAvg).toFixed(1)}` : '—'}
+              value={dashboard.ratingCount > 0 ? Number(dashboard.ratingAvg) : '—'}
+              decimals={1}
+              format={(n) => `★ ${n.toFixed(1)}`}
               note={dashboard.ratingCount > 0 ? `من ${dashboard.ratingCount} تقييم` : 'لا توجد تقييمات بعد'}
             />
           </div>

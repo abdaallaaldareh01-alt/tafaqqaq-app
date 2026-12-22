@@ -5,6 +5,7 @@ import Footer from '../../components/Footer';
 import OfficeAvatar from '../../components/OfficeAvatar';
 import ReviewCard from '../../components/ReviewCard';
 import LocationView from '../../components/LocationView';
+import CountUp from '../../components/CountUp';
 import { propertyTypeLabel, formatPrice } from '../../api/offices';
 import {
   getMyBooking, approvePrice, cancelBooking, clientStatusBadge, bookingNumber, formatBookingDate,
@@ -250,7 +251,7 @@ export default function BookingDetails() {
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: '12px', color: '#64748b', marginBottom: '2px' }}>{showTwoPrices ? 'السعر النهائي' : 'السعر المبدئي'}</div>
               <div style={{ fontSize: '36px', fontWeight: '900', color: '#0d6e75', lineHeight: 1 }}>
-                {formatPrice(showTwoPrices ? b.finalPrice : b.initialPrice)}
+                <CountUp value={Number(showTwoPrices ? b.finalPrice : b.initialPrice)} decimals={2} format={formatPrice} />
               </div>
             </div>
           </div>

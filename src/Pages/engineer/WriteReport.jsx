@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import ReportSectionEditor from '../../components/ReportSectionEditor';
+import CountUp from '../../components/CountUp';
 import { useMediaQuery, NARROW_SCREEN } from '../../hooks/useMediaQuery';
 import { propertyTypeLabel } from '../../api/offices';
 import { bookingNumber } from '../../api/bookings';
@@ -349,7 +350,7 @@ function ReportEditor({ bookingId, initialReport, inspection }) {
             margin: '0 auto 16px'
           }}>
             <span style={{ fontSize: '32px', fontWeight: '900', color: '#0f172a', lineHeight: 1 }}>
-              {report.score ?? '—'}
+              {report.score == null ? '—' : <CountUp value={report.score} duration={600} />}
             </span>
             <span style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>
               من 100
