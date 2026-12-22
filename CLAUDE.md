@@ -70,6 +70,8 @@ My current job: **link the React pages to the backend endpoints that already exi
 - `components/BookingCalendar.jsx` – month calendar (week starts Saturday) for the booking day; full days are crossed out.
 - `src/api/redirect.js` – `safeFrom(from)`: only internal paths, used to return after login.
 - `src/hooks/useCompare.js` – compare selection in localStorage (`tafaqqad_compare`, 2–4 offices).
+- `src/hooks/useMediaQuery.js` – `useMediaQuery(NARROW_SCREEN)` (≤900px, same as the portal drawer): inline styles can't hold
+  `@media`, so a page picks its phone layout with it (used by WriteReport and ReportSectionEditor).
 - `src/hooks/useOffice.js` – office name shown in the portal header (`setOfficeName` after a rename).
 - **Portals (admin, office, engineer):** `components/PortalLayout` (`PortalHeader` + fixed right `PortalSidebar`,
   drawer under 900px). The menus are in `AdminLayout` / `OfficeLayout` / `EngineerLayout`; routes are nested under

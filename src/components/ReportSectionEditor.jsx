@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import AuthImage from './AuthImage';
+import { useMediaQuery, NARROW_SCREEN } from '../hooks/useMediaQuery';
 import { RATINGS, MAX_PHOTOS_PER_ITEM, MAX_NOTES, MAX_ITEM_NAME, itemKey } from '../api/engineerReport';
 
 // One section of the engineer's report: a collapsible list of items (the checklist + extra problems).
 // The page owns the data and the saving; this component only shows it and reports what the engineer did.
 
 const fieldStyle = { width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit', lineHeight: 1.6 };
+// 16px on phones: a smaller font makes iOS zoom into the field while typing
+const field = (narrow) => (narrow ? { ...fieldStyle, fontSize: '16px' } : fieldStyle);
 const linkButton = { border: 'none', background: 'none', padding: 0, fontSize: '12px', fontWeight: '700', color: 'var(--primary)', cursor: 'pointer' };
 
 const isProblem = (rating) => rating === 'NeedsMaintenance' || rating === 'Bad';
 
 function Photos({ photos, name, locked, onDelete, onAdd, uploading, disabled }) {
+  const narrow = useMediaQuery(NARROW_SCREEN);
+  const remove = narrow ? 30 : 22;   // a bigger target for a finger
   return (
     <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
       {photos.map((p) => (
@@ -25,7 +30,7 @@ function Photos({ photos, name, locked, onDelete, onAdd, uploading, disabled }) 
               type="button"
               aria-label="حذف الصورة"
               onClick={() => onDelete(p.id)}
-              style={{ position: 'absolute', top: '4px', insetInlineStart: '4px', width: '22px', height: '22px', borderRadius: '50%', backgroundColor: 'rgba(15,23,42,0.75)', color: '#ffffff', fontSize: '13px', lineHeight: '22px', cursor: 'pointer' }}
+              style={{ position: 'absolute', top: '4px', insetInlineStart: '4px', width: `${remove}px`, height: `${remove}px`, borderRadius: '50%', backgroundColor: 'rgba(15,23,42,0.75)', color: '#ffffff', fontSize: narrow ? '16px' : '13px', lineHeight: `${remove}px`, cursor: 'pointer' }}
             >
               ×
             </button>
@@ -34,7 +39,7 @@ function Photos({ photos, name, locked, onDelete, onAdd, uploading, disabled }) 
       ))}
 
       {!locked && onAdd && photos.length < MAX_PHOTOS_PER_ITEM && (
-        <label style={{ border: '1.5px dashed #cbd5e1', backgroundColor: '#ffffff', color: 'var(--primary)', padding: '8px 14px', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: disabled ? 'wait' : 'pointer' }}>
+        <label style={{ border: '1.5px dashed #cbd5e1', backgroundColor: '#ffffff', color: 'var(--primary)', padding: narrow ? '12px 16px' : '8px 14px', borderRadius: '8px', fontSize: narrow ? '13px' : '12px', fontWeight: '700', cursor: disabled ? 'wait' : 'pointer' }}>
           {uploading ? 'جارٍ الرفع…' : '+ صورة'}
           <input
             type="file"
@@ -54,6 +59,7 @@ function Photos({ photos, name, locked, onDelete, onAdd, uploading, disabled }) 
 }
 
 function ItemRow({ item, value, locked, uploadingKey, busyUpload, onRate, onNotes, onNotesBlur, onAddPhoto, onDeletePhoto, onDeleteItem }) {
+  const narrow = useMediaQuery(NARROW_SCREEN);
   const [opened, setOpened] = useState(false);          // note and photos opened by hand
   const [confirmDelete, setConfirmDelete] = useState(false);
   const key = itemKey(item);
@@ -83,7 +89,7 @@ function ItemRow({ item, value, locked, uploadingKey, busyUpload, onRate, onNote
           ))}
         </div>
 
-        <div role="group" aria-label={`تقييم ${item.nameAr}`} style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+        <div role="group" aria-label={`تقييم ${item.nameAr}`} style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', width: narrow ? '100%' : 'auto' }}>
           {RATINGS.map((r) => {
             const on = value.rating === r.key;
             return (
@@ -94,9 +100,10 @@ function ItemRow({ item, value, locked, uploadingKey, busyUpload, onRate, onNote
                 disabled={locked}
                 onClick={() => onRate(key, on ? null : r.key)}
                 style={{
-                  padding: '5px 12px',
+                  padding: narrow ? '10px 8px' : '5px 12px',
+                  flex: narrow ? '1 1 calc(50% - 6px)' : 'none',   // two by two on a phone, easy to tap
                   borderRadius: '8px',
-                  fontSize: '12px',
+                  fontSize: narrow ? '13px' : '12px',
                   fontWeight: '700',
                   cursor: locked ? 'not-allowed' : 'pointer',
                   border: on ? `1px solid ${r.color}` : '1px solid #e2e8f0',
@@ -123,7 +130,7 @@ function ItemRow({ item, value, locked, uploadingKey, busyUpload, onRate, onNote
               value={value.notes}
               onChange={(e) => onNotes(key, e.target.value)}
               onBlur={() => onNotesBlur(key)}
-              style={{ ...fieldStyle, borderColor: needsNote ? '#f59e0b' : '#cbd5e1' }}
+              style={{ ...field(narrow), borderColor: needsNote ? '#f59e0b' : '#cbd5e1' }}
             />
           )}
           <Photos
@@ -138,7 +145,7 @@ function ItemRow({ item, value, locked, uploadingKey, busyUpload, onRate, onNote
         </div>
       ) : (
         !locked && (
-          <button type="button" onClick={() => setOpened(true)} style={{ ...linkButton, marginTop: '6px' }}>+ ملاحظة / صورة</button>
+          <button type="button" onClick={() => setOpened(true)} style={{ ...linkButton, marginTop: '6px', padding: narrow ? '8px 0' : 0, fontSize: narrow ? '13px' : '12px' }}>+ ملاحظة / صورة</button>
         )
       )}
     </div>
@@ -149,6 +156,7 @@ export default function ReportSectionEditor({
   section, open, onToggle, locked, valueOf, sectionNote, uploadingKey,
   onRate, onNotes, onNotesBlur, onSectionNote, onSectionNoteBlur, onAddPhoto, onDeletePhoto, onDeleteItem, onAddProblem,
 }) {
+  const narrow = useMediaQuery(NARROW_SCREEN);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
 
@@ -174,7 +182,7 @@ export default function ReportSectionEditor({
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', padding: '18px 24px', border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'right' }}
+        style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', padding: narrow ? '14px 16px' : '18px 24px', border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'right' }}
       >
         <span style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <span style={{ fontSize: '18px', fontWeight: '800', color: '#0f172a' }}>{section.nameAr}</span>
@@ -191,7 +199,7 @@ export default function ReportSectionEditor({
       </button>
 
       {open && (
-        <div style={{ padding: '0 24px 18px' }}>
+        <div style={{ padding: narrow ? '0 16px 14px' : '0 24px 18px' }}>
           {section.items.map((item) => (
             <ItemRow
               key={itemKey(item)}
@@ -221,7 +229,7 @@ export default function ReportSectionEditor({
                   value={sectionNote.text}
                   onChange={(e) => onSectionNote(e.target.value)}
                   onBlur={onSectionNoteBlur}
-                  style={fieldStyle}
+                  style={field(narrow)}
                 />
               )}
               <Photos photos={sectionPhotos} name={section.nameAr} locked={locked} onDelete={onDeletePhoto} />
@@ -237,17 +245,17 @@ export default function ReportSectionEditor({
                 maxLength={MAX_ITEM_NAME}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={{ ...fieldStyle, flex: 1, minWidth: '200px', width: 'auto' }}
+                style={{ ...field(narrow), flex: narrow ? '1 1 100%' : 1, minWidth: narrow ? 0 : '200px', width: 'auto' }}
               />
-              <button type="submit" disabled={!name.trim()} style={{ padding: '8px 18px', borderRadius: '8px', backgroundColor: name.trim() ? 'var(--primary)' : '#94a3b8', color: '#ffffff', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
+              <button type="submit" disabled={!name.trim()} style={{ padding: narrow ? '11px 18px' : '8px 18px', flex: narrow ? 1 : 'none', borderRadius: '8px', backgroundColor: name.trim() ? 'var(--primary)' : '#94a3b8', color: '#ffffff', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
                 إضافة
               </button>
-              <button type="button" onClick={() => { setAdding(false); setName(''); }} style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#ffffff', color: '#475569', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
+              <button type="button" onClick={() => { setAdding(false); setName(''); }} style={{ padding: narrow ? '11px 14px' : '8px 14px', flex: narrow ? 1 : 'none', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#ffffff', color: '#475569', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
                 إلغاء
               </button>
             </form>
           ) : (
-            <button type="button" onClick={() => setAdding(true)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1.5px dashed #cbd5e1', backgroundColor: '#ffffff', color: 'var(--primary)', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setAdding(true)} style={{ width: '100%', padding: narrow ? '12px' : '10px', borderRadius: '8px', border: '1.5px dashed #cbd5e1', backgroundColor: '#ffffff', color: 'var(--primary)', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
               + مشكلة أخرى
             </button>
           ))}

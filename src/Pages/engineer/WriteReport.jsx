@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import ReportSectionEditor from '../../components/ReportSectionEditor';
+import { useMediaQuery, NARROW_SCREEN } from '../../hooks/useMediaQuery';
 import { propertyTypeLabel } from '../../api/offices';
 import { bookingNumber } from '../../api/bookings';
 import {
@@ -27,6 +28,7 @@ function ReportEditor({ bookingId, initialReport, inspection }) {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const narrow = useMediaQuery(NARROW_SCREEN);   // phone: one column, the score panel under the form
   const [report, setReport] = useState(initialReport);        // what the API has
   const [edits, setEdits] = useState({});                     // typed or chosen, not saved yet
   const [open, setOpen] = useState(() => ({ [[...initialReport.sections].sort(byOrder)[0]?.sectionTypeId]: true }));
@@ -246,11 +248,11 @@ function ReportEditor({ bookingId, initialReport, inspection }) {
   return (
     <div style={{ maxWidth: '1060px' }}>
       {/* Page Header */}
-      <div style={{ marginBottom: '28px' }}>
-        <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#0c232f', margin: '0 0 6px' }}>
+      <div style={{ marginBottom: narrow ? '20px' : '28px' }}>
+        <h1 style={{ fontSize: narrow ? '24px' : '32px', fontWeight: '800', color: '#0c232f', margin: '0 0 6px' }}>
           كتابة تقرير
         </h1>
-        <p style={{ color: '#64748b', fontSize: '15px', margin: 0 }}>
+        <p style={{ color: '#64748b', fontSize: narrow ? '13px' : '15px', margin: 0, lineHeight: 1.7 }}>
           {propertyTypeLabel(property.type)}، {property.address} · حجز #{bookingNumber(bookingId)} · {report.reportNo}
         </p>
       </div>
@@ -267,8 +269,8 @@ function ReportEditor({ bookingId, initialReport, inspection }) {
         </div>
       )}
 
-      {/* 2-Column Form Layout: Main evaluation forms (right) & Gauge card (left) */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px', gap: '28px', alignItems: 'start' }}>
+      {/* 2-Column Form Layout: Main evaluation forms (right) & Gauge card (left); one column on a phone */}
+      <div style={{ display: 'grid', gridTemplateColumns: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 280px', gap: narrow ? '16px' : '28px', alignItems: 'start' }}>
         {/* Main Evaluation Sections (names, order, items and ids come from the API) */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {sections.map((sec) => {
@@ -299,7 +301,7 @@ function ReportEditor({ bookingId, initialReport, inspection }) {
           })}
 
           {/* الملخص العام */}
-          <div style={card}>
+          <div style={narrow ? { ...card, padding: '18px 16px' } : card}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
               <h2 style={{ fontSize: '18px', fontWeight: '800', color: '#0f172a', margin: 0 }}>
                 الملخص العام
@@ -320,14 +322,16 @@ function ReportEditor({ bookingId, initialReport, inspection }) {
               value={summary}
               onChange={(e) => setEdit('summary', e.target.value)}
               onBlur={saveSummary}
-              style={fieldStyle}
+              style={narrow ? { ...fieldStyle, fontSize: '16px' } : fieldStyle}
             />
             <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>{summary.length} / {MAX_SUMMARY}</div>
           </div>
         </div>
 
         {/* Left Column: Score & Action Panel (stays under the 68px portal header while scrolling) */}
-        <div style={{ position: 'sticky', top: '84px', maxHeight: 'calc(100vh - 100px)', overflowY: 'auto', ...card, padding: '24px', textAlign: 'center' }}>
+        <div style={narrow
+          ? { ...card, padding: '20px 16px', textAlign: 'center' }
+          : { position: 'sticky', top: '84px', maxHeight: 'calc(100vh - 100px)', overflowY: 'auto', ...card, padding: '24px', textAlign: 'center' }}>
           <h3 style={{ fontSize: '16px', fontWeight: '800', color: '#0f172a', margin: '0 0 16px' }}>
             الدرجة العامة
           </h3>
